@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Siam's Book Corner — books for students, curious minds, and lifelong learners.">
+<title>Siam's Book Corner | Discover Your Next Book</title>
+<style>
+:root{--ink:#20251f;--muted:#6d756d;--green:#315c45;--green2:#244735;--cream:#f7f5ee;--paper:#fffefa;--gold:#d6a84b;--line:#e9e6dc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+.brand{font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--green)}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:27px;color:#51594f;font-size:14px;font-weight:600}
+nav a:hover{color:var(--green)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.cart-button,.primary{border:0;border-radius:7px;background:var(--green);color:white;padding:11px 17px;font-weight:700;cursor:pointer}
+.cart-button:hover,.primary:hover{background:var(--green2)}
+.hero{padding:74px 7% 70px;background:linear-gradient(115deg,#eae9dc 0%,#f7f5ee 58%,#e6ecdf 100%);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px;min-height:480px}
+.eyebrow{text-transform:uppercase;letter-spacing:2.5px;color:var(--green);font-size:11px;font-weight:800;margin-bottom:17px}
+.hero h1{font:clamp(42px,5.4vw,69px)/1.08 Georgia,serif;letter-spacing:-1.7px;max-width:650px}
+.hero h1 em{color:var(--green);font-weight:400}
+.hero p{color:var(--muted);max-width:490px;margin:20px 0 27px;font-size:16px}
+.hero-actions{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+.text-link{font-weight:700;color:var(--green);font-size:14px}
+.hero-art{height:330px;position:relative;display:flex;align-items:center;justify-content:center}
+.book-stack{position:relative;width:300px;height:280px;transform:rotate(-5deg)}
+.book{position:absolute;width:190px;height:245px;border-radius:5px 12px 12px 5px;box-shadow:13px 15px 25px #26332628;display:flex;flex-direction:column;justify-content:space-between;padding:23px 18px;color:#fff;border-left:8px solid #ffffff35}
+.book b{font:26px/1.1 Georgia,serif}.book small{letter-spacing:2px;font-size:9px;text-transform:uppercase}
+.book.one{background:#315c45;left:35px;top:12px;transform:rotate(-12deg)}
+.book.two{background:#b36b4e;left:105px;top:28px;transform:rotate(10deg)}
+.book.three{background:#d1a34e;left:65px;top:45px;transform:rotate(1deg);color:#302819}
+.hero-note{position:absolute;right:1%;bottom:8px;background:#fffefa;padding:12px 17px;border-radius:7px;box-shadow:0 8px 25px #00000012;font:italic 14px Georgia,serif;color:var(--green)}
+.section{padding:62px 7%}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}
+.section-head h2{font:36px Georgia,serif}
+.section-head p{color:var(--muted);font-size:14px;margin-top:5px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+.toolbar input,.toolbar select{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:12px 14px;outline:none;color:var(--ink)}
+.toolbar input{flex:1;min-width:210px}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.product{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;transition:.2s;position:relative}
+.product:hover{transform:translateY(-4px);box-shadow:0 12px 25px #24332610}
+.cover{height:205px;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:18px;margin-bottom:15px;overflow:hidden}
+.cover-inner{height:165px;width:115px;border-radius:3px 7px 7px 3px;box-shadow:8px 8px 14px #0003;color:#fff;padding:15px 11px;display:flex;flex-direction:column;justify-content:space-between;border-left:5px solid #ffffff40}
+.cover-inner strong{font:18px/1.13 Georgia,serif}
+.cover-inner small{font-size:8px;letter-spacing:1.5px;text-transform:uppercase}
+.product .category{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--green);font-weight:800}
+.product h3{font:19px Georgia,serif;margin:5px 0}
+.author{font-size:12px;color:var(--muted);min-height:19px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:8px}
+.price{font-weight:800;color:var(--green);font-size:17px}
+.add{border:1px solid var(--green);background:transparent;color:var(--green);padding:8px 10px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer}
+.add:hover{background:var(--green);color:#fff}
+.empty{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);background:var(--paper);border-radius:8px}
+.promise{background:#e9ede4;padding:38px 7%;display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.promise-item{display:flex;gap:13px;align-items:flex-start}
+.promise-icon{font-size:24px}.promise h3{font:18px Georgia,serif;margin-bottom:4px}.promise p{font-size:13px;color:var(--muted)}
+.about{padding:60px 7%;display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about h2{font:35px Georgia,serif;margin-bottom:14px}.about p{color:var(--muted);margin-bottom:12px}
+.about-card{background:var(--green);color:#fff;border-radius:10px;padding:32px}
+.about-card .quote{font:italic 24px/1.4 Georgia,serif;margin-bottom:18px}
+.about-card small{color:#d8e4d8}
+.contact{background:#202d25;color:white;padding:45px 7%;display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}
+.contact h2{font:30px Georgia,serif;margin-bottom:7px}.contact p{color:#c5d0c5;font-size:14px}
+.contact a{display:inline-block;margin-top:12px;color:#fff;font-weight:800;border-bottom:1px solid var(--gold);padding-bottom:3px}
+footer{padding:18px 7%;background:#19231c;color:#aab5aa;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}
+.cart-drawer{position:fixed;z-index:30;right:-440px;top:0;width:400px;max-width:100%;height:100vh;background:var(--paper);box-shadow:-10px 0 35px #0002;padding:25px;transition:right .25s;overflow-y:auto}
+.cart-drawer.open{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.drawer-head h2{font:26px Georgia,serif}
+.close{border:0;background:none;font-size:25px;cursor:pointer}
+.cart-line{padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-line strong{font:17px Georgia,serif}
+.cart-line small{display:block;color:var(--muted);margin:3px 0 8px}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{border:1px solid var(--line);background:white;border-radius:4px;padding:3px 9px;cursor:pointer}
+.remove{margin-left:auto;border:0;background:none;color:#a04d42;cursor:pointer;font-size:12px}
+.cart-total{display:flex;justify-content:space-between;font-weight:800;font-size:19px;margin:22px 0}
+.checkout{width:100%;text-align:center;display:block}
+.overlay{display:none;position:fixed;inset:0;background:#1118;z-index:25}
+.overlay.show{display:block}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.hero{gap:15px}.hero-art{transform:scale(.9)}}
+@media(max-width:650px){header{padding:0 5%;height:68px}nav{display:none}.brand{font-size:21px}.hero{padding:52px 6% 35px;grid-template-columns:1fr;text-align:center;gap:5px}.hero p{margin:17px auto 22px}.hero-actions{justify-content:center}.hero-art{height:245px;transform:scale(.8);margin-top:-5px}.section{padding:45px 5%}.section-head h2{font-size:29px}.grid{gap:11px}.product{padding:10px}.cover{height:155px}.cover-inner{height:125px;width:90px;padding:10px}.cover-inner strong{font-size:15px}.product h3{font-size:16px}.product-bottom{align-items:flex-start;flex-direction:column}.add{width:100%}.promise{grid-template-columns:1fr;padding:30px 6%}.about{grid-template-columns:1fr;padding:45px 6%;gap:22px}.contact{padding:38px 6%}footer{padding:17px 6%}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#">Siam's <span>Book Corner.</span></a>
+  <nav><a href="#">Home</a><a href="#books">Browse Books</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="header-actions"><button class="cart-button" onclick="openCart()">Bag (<span id="cartCount">0</span>)</button></div>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <div class="eyebrow">A little corner for big ideas</div>
+    <h1>Find a book.<br>Find a <em>new world.</em></h1>
+    <p>From mathematics and technology to stories that stay with you — discover your next favourite read here.</p>
+    <div class="hero-actions"><a class="primary" href="#books">Explore the collection</a><a class="text-link" href="#about">Our story ↗</a></div>
+  </div>
+  <div class="hero-art" aria-label="Decorative illustration of a stack of books">
+    <div class="book-stack">
+      <div class="book one"><small>Read · Learn · Grow</small><b>The Art of<br>Learning</b><small>Knowledge edition</small></div>
+      <div class="book two"><small>A new chapter</small><b>Ideas<br>That Matter</b><small>Stories & beyond</small></div>
+      <div class="book three"><small>Explore the unknown</small><b>Think<br>Different</b><small>Curated reads</small></div>
+    </div>
+    <div class="hero-note">“Today a reader, tomorrow a leader.”</div>
+  </div>
+</section>
+
+<section class="section" id="books">
+  <div class="section-head"><div><div class="eyebrow">The bookshelf</div><h2>Books worth opening</h2><p>Explore a handpicked sample collection.</p></div></div>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search by book title or author..." oninput="renderBooks()">
+    <select id="category" onchange="renderBooks()">
+      <option value="All">All categories</option><option>Mathematics</option><option>Programming</option><option>Science</option><option>Personal Growth</option><option>Literature</option>
+    </select>
+  </div>
+  <div class="grid" id="bookGrid"></div>
+</section>
+
+<section class="promise">
+  <div class="promise-item"><div class="promise-icon">📚</div><div><h3>Books for every mind</h3><p>Discover learning resources, thoughtful reads and fresh ideas.</p></div></div>
+  <div class="promise-item"><div class="promise-icon">💬</div><div><h3>Easy to enquire</h3><p>Contact us directly to ask about availability and ordering.</p></div></div>
+  <div class="promise-item"><div class="promise-icon">🌱</div><div><h3>Keep growing</h3><p>Every book is an opportunity to learn something new.</p></div></div>
+</section>
+
+<section class="about" id="about">
+  <div><div class="eyebrow">A note from the bookseller</div><h2>Learning never goes out of style.</h2>
+    <p>Welcome to Siam's Book Corner — a small bookshop idea built around curiosity, learning and the joy of reading.</p>
+    <p>I'm Md Siam Hossain, a Mathematics student at Hajee Mohammad Danesh Science and Technology University (HSTU), Bangladesh. I especially value books that make learning clearer and help readers build useful skills.</p>
+    <p>Browse the sample collection and get in touch to enquire about a book.</p>
+  </div>
+  <div class="about-card"><div class="quote">“A book is a gift you can open again and again.”</div><small>— Welcome to Siam's Book Corner</small></div>
+</section>
+
+<section class="contact" id="contact">
+  <div><h2>Looking for a particular book?</h2><p>Call or message to enquire about books and orders.</p><a href="tel:01920659639">Call: 01920659639</a></div>
+  <a class="primary" href="https://wa.me/8801920659639" target="_blank" rel="noopener">Message on WhatsApp ↗</a>
+</section>
+</main>
+
+<footer><span>© 2027 Siam's Book Corner. All rights reserved.</span><span>Made for readers in Bangladesh · Prices in BDT (৳)</span></footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
+  <div class="drawer-head"><h2>Your book bag</h2><button class="close" onclick="closeCart()" aria-label="Close cart">×</button></div>
+  <div id="cartItems"></div>
+  <div class="cart-total"><span>Total</span><span id="cartTotal">৳0</span></div>
+  <a id="orderLink" class="primary checkout" href="https://wa.me/8801920659639" target="_blank" rel="noopener">Enquire / Order on WhatsApp</a>
+  <p style="font-size:11px;color:#777;margin-top:10px">This demo does not process payments. Confirm availability and final price by phone or WhatsApp.</p>
+</aside>
+
+<script>
+const books = [
+ {id:1,title:"A First Course in Mathematics",author:"Sample academic selection",category:"Mathematics",price:450,color:"#315c45",short:"Mathematics"},
+ {id:2,title:"C++ Programming",author:"Sample programming selection",category:"Programming",price:550,color:"#355b82",short:"C++"},
+ {id:3,title:"Introduction to Algorithms",author:"Sample computer science selection",category:"Programming",price:850,color:"#6b4c76",short:"Algorithms"},
+ {id:4,title:"The Psychology of Money",author:"Morgan Housel",category:"Personal Growth",price:500,color:"#a36c3d",short:"Money"},
+ {id:5,title:"A Brief History of Time",author:"Stephen Hawking",category:"Science",price:480,color:"#283d59",short:"Cosmos"},
+ {id:6,title:"Atomic Habits",author:"James Clear",category:"Personal Growth",price:520,color:"#78916b",short:"Habits"},
+ {id:7,title:"The Alchemist",author:"Paulo Coelho",category:"Literature",price:350,color:"#b77c3e",short:"The Alchemist"},
+ {id:8,title:"Discrete Mathematics",author:"Sample academic selection",category:"Mathematics",price:620,color:"#426e72",short:"Discrete Math"}
+];
+let cart=[];
+const money=n=>"৳"+n.toLocaleString("en-BD");
+function renderBooks(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const cat=document.getElementById("category").value;
+ const found=books.filter(b=>(b.title.toLowerCase().includes(q)||b.author.toLowerCase().includes(q))&&(cat==="All"||b.category===cat));
+ document.getElementById("bookGrid").innerHTML=found.map(b=>`
+ <article class="product">
+  <div class="cover" style="background:linear-gradient(145deg,${b.color}20,#e8e5d9)">
+   <div class="cover-inner" style="background:${b.color}"><small>SIAM'S BOOK CORNER</small><strong>${b.short}</strong><small>Read & discover</small></div>
+  </div>
+  <div class="category">${b.category}</div><h3>${b.title}</h3><div class="author">${b.author}</div>
+  <div class="product-bottom"><span class="price">${money(b.price)}</span><button class="add" onclick="addToCart(${b.id})">Add to bag +</button></div>
+ </article>`).join("")||'<div class="empty">No matching books found. Try another title or category.</div>';
+}
+function addToCart(id){const b=cart.find(x=>x.id===id);if(b)b.qty++;else cart.push({id,qty:1});updateCart();openCart()}
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ const items=cart.map(x=>{const b=books.find(y=>y.id===x.id);return `<div class="cart-line"><strong>${b.title}</strong><small>${money(b.price)} each</small><div class="qty"><button onclick="changeQty(${b.id},-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${b.id},1)">+</button><button class="remove" onclick="removeItem(${b.id})">Remove</button></div></div>`}).join("");
+ document.getElementById("cartItems").innerHTML=items||'<p style="color:#777">Your bag is empty. Find a book you love.</p>';
+ const total=cart.reduce((s,x)=>s+books.find(b=>b.id===x.id).price*x.qty,0);
+ document.getElementById("cartTotal").textContent=money(total);
+ const message=cart.length?"Hello! I'd like to enquire/order these books:%0A"+cart.map(x=>{const b=books.find(y=>y.id===x.id);return encodeURIComponent(b.title+" x "+x.qty+" — "+money(b.price*x.qty))}).join("%0A")+encodeURIComponent("%0ATotal: "+money(total)):"Hello! I'd like to enquire about your books.";
+ document.getElementById("orderLink").href="https://wa.me/8801920659639?text="+message;
+}
+function changeQty(id,n){const x=cart.find(y=>y.id===id);if(!x)return;x.qty+=n;if(x.qty<=0)removeItem(id);else updateCart()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart()}
+function openCart(){document.getElementById("cartDrawer").classList.add("open");document.getElementById("overlay").classList.add("show")}
+function closeCart(){document.getElementById("cartDrawer").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
+renderBooks();updateCart();
+</script>
+</body>
+</html>
