@@ -66,6 +66,14 @@ nav a:hover{color:var(--green)}
 .about-card{background:var(--green);color:#fff;border-radius:10px;padding:32px}
 .about-card .quote{font:italic 24px/1.4 Georgia,serif;margin-bottom:18px}
 .about-card small{color:#d8e4d8}
+.owner{padding:60px 7%;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.owner-wrap{display:grid;grid-template-columns:220px 1fr;gap:35px;align-items:center;max-width:980px}
+.owner-photo{width:220px;height:220px;border-radius:14px;object-fit:cover;border:1px solid var(--line);background:#e8ece4;display:block}
+.owner .role{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:800;margin-bottom:8px}
+.owner h2{font:34px Georgia,serif;margin-bottom:12px}
+.owner p{color:var(--muted);margin-bottom:10px;max-width:620px}
+.owner-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:16px;font-size:14px}
+.owner-meta strong{color:var(--ink)}
 .contact{background:#202d25;color:white;padding:45px 7%;display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}
 .contact h2{font:30px Georgia,serif;margin-bottom:7px}.contact p{color:#c5d0c5;font-size:14px}
 .contact a{display:inline-block;margin-top:12px;color:#fff;font-weight:800;border-bottom:1px solid var(--gold);padding-bottom:3px}
@@ -86,13 +94,13 @@ footer{padding:18px 7%;background:#19231c;color:#aab5aa;display:flex;justify-con
 .overlay{display:none;position:fixed;inset:0;background:#1118;z-index:25}
 .overlay.show{display:block}
 @media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.hero{gap:15px}.hero-art{transform:scale(.9)}}
-@media(max-width:650px){header{padding:0 5%;height:68px}nav{display:none}.brand{font-size:21px}.hero{padding:52px 6% 35px;grid-template-columns:1fr;text-align:center;gap:5px}.hero p{margin:17px auto 22px}.hero-actions{justify-content:center}.hero-art{height:245px;transform:scale(.8);margin-top:-5px}.section{padding:45px 5%}.section-head h2{font-size:29px}.grid{gap:11px}.product{padding:10px}.cover{height:155px}.cover-inner{height:125px;width:90px;padding:10px}.cover-inner strong{font-size:15px}.product h3{font-size:16px}.product-bottom{align-items:flex-start;flex-direction:column}.add{width:100%}.promise{grid-template-columns:1fr;padding:30px 6%}.about{grid-template-columns:1fr;padding:45px 6%;gap:22px}.contact{padding:38px 6%}footer{padding:17px 6%}}
+@media(max-width:650px){header{padding:0 5%;height:68px}nav{display:none}.brand{font-size:21px}.hero{padding:52px 6% 35px;grid-template-columns:1fr;text-align:center;gap:5px}.hero p{margin:17px auto 22px}.hero-actions{justify-content:center}.hero-art{height:245px;transform:scale(.8);margin-top:-5px}.section{padding:45px 5%}.section-head h2{font-size:29px}.grid{gap:11px}.product{padding:10px}.cover{height:155px}.cover-inner{height:125px;width:90px;padding:10px}.cover-inner strong{font-size:15px}.product h3{font-size:16px}.product-bottom{align-items:flex-start;flex-direction:column}.add{width:100%}.promise{grid-template-columns:1fr;padding:30px 6%}.about{grid-template-columns:1fr;padding:45px 6%;gap:22px}.owner{padding:45px 6%}.owner-wrap{grid-template-columns:1fr;gap:20px}.owner-photo{width:150px;height:150px;font-size:32px}.owner-meta{grid-template-columns:1fr}.contact{padding:38px 6%}footer{padding:17px 6%}}
 </style>
 </head>
 <body>
 <header>
   <a class="brand" href="#">Siam's <span>Book Corner.</span></a>
-  <nav><a href="#">Home</a><a href="#books">Browse Books</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#">Home</a><a href="#books">Browse Books</a><a href="#about">About</a><a href="#owner">Owner</a><a href="#contact">Contact</a></nav>
   <div class="header-actions"><button class="cart-button" onclick="openCart()">Bag (<span id="cartCount">0</span>)</button></div>
 </header>
 
@@ -138,6 +146,25 @@ footer{padding:18px 7%;background:#19231c;color:#aab5aa;display:flex;justify-con
     <p>Browse the sample collection and get in touch to enquire about a book.</p>
   </div>
   <div class="about-card"><div class="quote">“A book is a gift you can open again and again.”</div><small>— Welcome to Siam's Book Corner</small></div>
+</section>
+
+<section class="owner" id="owner">
+  <div class="section-head"><div><div class="eyebrow">Meet the owner</div><h2>The person behind the corner</h2><p>Get to know the owner of Siam's Book Corner.</p></div></div>
+  <div class="owner-wrap">
+    <img class="owner-photo" src="images/owner.jpg" alt="Photo of MD. SIAM HOSSAIN">
+    <div>
+      <div class="role">Owner &amp; Bookseller</div>
+      <h2>MD. SIAM HOSSAIN</h2>
+      <p>Welcome to Siam's Book Corner. I am passionate about making books accessible for students, curious minds, and lifelong learners.</p>
+      <p>Feel free to reach out for book enquiries, availability, or orders.</p>
+      <div class="owner-meta">
+        <div><strong>Name:</strong> MD. SIAM HOSSAIN</div>
+        <div><strong>Contact:</strong> <a href="tel:01920659639" style="color:var(--green);font-weight:600">01920659639</a></div>
+        <div><strong>Gmail:</strong> <a href="mailto:siamssnic2006@gmail.com" style="color:var(--green);font-weight:600">siamssnic2006@gmail.com</a></div>
+        <div><strong>Address:</strong> Mymensingh</div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="contact" id="contact">
